@@ -1,14 +1,85 @@
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60
-WINDOW_TITLE = "Left 2 Survive - Этап 1: Прототип"
+WINDOW_TITLE = "Left 2 Survive - Этап 2: Core-геймплей"
 
 COLOR_BG = (18, 22, 30)
 COLOR_GRID = (28, 34, 46)
 COLOR_PLAYER = (0, 220, 150)
 COLOR_PLAYER_BORDER = (220, 255, 240)
+COLOR_PLAYER_HURT = (255, 90, 90)
 COLOR_GUN = (255, 200, 60)
+COLOR_BULLET = (255, 230, 100)
+COLOR_ENEMY_BASIC = (230, 70, 80)
+COLOR_ENEMY_FAST = (255, 150, 50)
+COLOR_ENEMY_ARMORED = (160, 90, 220)
+COLOR_TEXT = (240, 245, 255)
+COLOR_HP_BG = (60, 65, 80)
+COLOR_HP_FILL = (0, 220, 150)
+COLOR_OVERLAY = (10, 12, 18, 180)
+COLOR_GAME_OVER = (255, 80, 90)
 
 GRID_SIZE = 40
+DIAGONAL_FACTOR = 0.7071
+
 PLAYER_SIZE = 36
+PLAYER_BORDER_RADIUS = 8
+PLAYER_BORDER_WIDTH = 2
 PLAYER_SPEED = 5
+PLAYER_MAX_HP = 100
+PLAYER_INVULN_MS = 800
+BLINK_INTERVAL_MS = 100
+GUN_LENGTH = 26
+GUN_WIDTH = 4
+
+BULLET_RADIUS = 5
+BULLET_SPEED = 11
+BULLET_DAMAGE = 1
+SHOOT_COOLDOWN_MS = 180
+
+ENEMY_BORDER_RADIUS = 6
+ENEMY_SPAWN_MARGIN = 40
+INITIAL_SPAWN_DELAY_MS = 1500
+MIN_SPAWN_DELAY_MS = 450
+SPAWN_DELAY_STEP_MS = 100
+WAVE_DURATION_MS = 15000
+FAST_ENEMY_UNLOCK_WAVE = 2
+ARMORED_ENEMY_UNLOCK_WAVE = 3
+
+ENEMY_TYPES = {
+    "basic": {
+        "size": 30,
+        "speed": 2.2,
+        "hp": 2,
+        "damage": 15,
+        "score": 10,
+        "color": COLOR_ENEMY_BASIC,
+    },
+    "fast": {
+        "size": 22,
+        "speed": 3.6,
+        "hp": 1,
+        "damage": 10,
+        "score": 15,
+        "color": COLOR_ENEMY_FAST,
+    },
+    "armored": {
+        "size": 40,
+        "speed": 1.4,
+        "hp": 5,
+        "damage": 25,
+        "score": 30,
+        "color": COLOR_ENEMY_ARMORED,
+    },
+}
+
+HUD_FONT_SIZE = 24
+TITLE_FONT_SIZE = 48
+HUD_PADDING = 16
+HP_BAR_WIDTH = 200
+HP_BAR_HEIGHT = 18
+HP_BAR_OFFSET_Y = 44
+SCORE_OFFSET_Y = 72
+GAME_OVER_TITLE_OFFSET_Y = -45
+GAME_OVER_SCORE_OFFSET_Y = 10
+GAME_OVER_HINT_OFFSET_Y = 55
