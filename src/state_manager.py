@@ -214,8 +214,7 @@ class StateManager:
                 self.state = STATE_PLAYING
                 game.sound_manager.resume_music()
             elif action == "menu":
-                game.sound_manager.play("menu_click")
-                game.sound_manager.stop_music()
+                game.sound_manager.play_menu_music()
                 self.state = STATE_MENU
             elif action == "quit":
                 game.running = False

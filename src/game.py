@@ -12,6 +12,7 @@ from settings import (
     BOSS_BAR_Y,
     BOSS_WAVE,
     BOSS_WARNING_MS,
+    BULLET_ENEMY_HITBOX_RATIO,
     COLOR_ACCENT,
     COLOR_BG,
     COLOR_BOSS_FILL,
@@ -43,12 +44,15 @@ from settings import (
     INITIAL_SPAWN_DELAY_MS,
     MEDKIT_WEIGHT,
     MIN_SPAWN_DELAY_MS,
+    PLAYER_ENEMY_HITBOX_RATIO,
+    PLAYER_FLAME_HITBOX_RATIO,
     PLAYER_LOW_HP,
     PLAYER_MAX_HP,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     SPAWN_DELAY_STEP_MS,
     STATE_GAME_OVER,
+    STATE_PAUSED,
     STATE_PLAYING,
     TANK_ENEMY_UNLOCK_WAVE,
     WAVE_DURATION_MS,
@@ -77,6 +81,7 @@ class Game:
         }
 
         self.sound_manager = SoundManager()
+        self.sound_manager.play_menu_music()
         self.state_manager = StateManager()
         self.floor_surface = self._build_floor_surface()
         self.high_score = self._load_high_score()
@@ -150,13 +155,20 @@ class Game:
 
         diff = self.state_manager.difficulty_config
         self.spawn_delay = round(INITIAL_SPAWN_DELAY_MS * diff["spawn_mult"])
-        self.sound_manager.start_music()
+        self.sound_manager.play_game_music()
 
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
                 return
+            if self.state_manager.state == STATE_PLAYING and event.type in (
+                pygame.WINDOWLEAVE,
+                pygame.WINDOWFOCUSLOST,
+            ):
+                self.state_manager.state = STATE_PAUSED
+                self.sound_manager.pause_music()
+                continue
             if (
                 self.state_manager.state == STATE_PLAYING
                 and event.type == pygame.KEYDOWN
@@ -229,7 +241,13 @@ class Game:
         self.state_manager.state = STATE_GAME_OVER
 
     def _handle_collisions(self):
-        hits = pygame.sprite.groupcollide(self.enemies, self.bullets, False, True)
+        hits = pygame.sprite.groupcollide(
+            self.enemies,
+            self.bullets,
+            False,
+            True,
+            pygame.sprite.collide_circle_ratio(BULLET_ENEMY_HITBOX_RATIO),
+        )
         for enemy, hit_bullets in hits.items():
             for bullet in hit_bullets:
                 if enemy.take_damage(bullet.damage):
@@ -255,7 +273,10 @@ class Game:
                 self.sound_manager.play("pickup_shotgun")
 
         collided_enemies = pygame.sprite.spritecollide(
-            self.player, self.enemies, False
+            self.player,
+            self.enemies,
+            False,
+            pygame.sprite.collide_circle_ratio(PLAYER_ENEMY_HITBOX_RATIO),
         )
         if collided_enemies:
             damage = max(enemy.damage for enemy in collided_enemies)
@@ -266,7 +287,10 @@ class Game:
                 self.sound_manager.play("tank_attack")
 
         flame_hits = pygame.sprite.spritecollide(
-            self.player, self.enemy_bullets, True
+            self.player,
+            self.enemy_bullets,
+            True,
+            pygame.sprite.collide_circle_ratio(PLAYER_FLAME_HITBOX_RATIO),
         )
         if flame_hits:
             self.player.take_damage(
@@ -278,6 +302,11 @@ class Game:
 
     def update(self, dt_ms):
         if self.state_manager.state != STATE_PLAYING:
+            return
+
+        if not pygame.mouse.get_focused():
+            self.state_manager.state = STATE_PAUSED
+            self.sound_manager.pause_music()
             return
 
         self.game_time_ms += dt_ms

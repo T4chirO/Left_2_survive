@@ -22,17 +22,23 @@ from settings import (
 )
 
 
+def _scale_proportional(raw_image, target_size):
+    width, height = raw_image.get_size()
+    scale = target_size / max(width, height)
+    new_size = (max(1, round(width * scale)), max(1, round(height * scale)))
+    return pygame.transform.smoothscale(raw_image, new_size)
+
+
 class Enemy(pygame.sprite.Sprite):
     def __init__(self, x, y, enemy_type, difficulty_cfg):
         super().__init__()
         self.enemy_type = enemy_type
         cfg = ENEMY_TYPES[enemy_type]
-        size = cfg["size"]
 
         raw_image = pygame.image.load(
             str(IMAGES_DIR / cfg["image"])
         ).convert_alpha()
-        self.base_image = pygame.transform.smoothscale(raw_image, (size, size))
+        self.base_image = _scale_proportional(raw_image, cfg["size"])
         self.image = self.base_image
         self.rect = self.image.get_rect(center=(x, y))
 
@@ -97,9 +103,7 @@ class Gargantua(pygame.sprite.Sprite):
 
     def _load_sprite(self, filename):
         raw_image = pygame.image.load(str(IMAGES_DIR / filename)).convert_alpha()
-        return pygame.transform.smoothscale(
-            raw_image, (GARGANTUA_SIZE, GARGANTUA_SIZE)
-        )
+        return _scale_proportional(raw_image, GARGANTUA_SIZE)
 
     def take_damage(self, amount):
         self.hp -= amount

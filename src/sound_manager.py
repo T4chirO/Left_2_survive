@@ -3,6 +3,8 @@ import pygame
 from settings import (
     GARGANTUA_FIRE_MS,
     GARGANTUA_FIRE_VOLUME,
+    MENU_MUSIC_FILE,
+    MENU_MUSIC_VOLUME,
     MUSIC_FILE,
     MUSIC_VOLUME,
     SFX_VOLUME,
@@ -15,6 +17,7 @@ class SoundManager:
     def __init__(self):
         self.sounds = {}
         self.mixer_ready = False
+        self.current_music_mode = None
         try:
             pygame.mixer.init()
             self.mixer_ready = True
@@ -51,17 +54,26 @@ class SoundManager:
         if available:
             self.sounds[random.choice(available)].play()
 
-    def start_music(self):
+    def _play_music_file(self, filename, volume, mode):
         if not self.mixer_ready:
             return
-        music_path = SOUNDS_DIR / MUSIC_FILE
+        if self.current_music_mode == mode and pygame.mixer.music.get_busy():
+            return
+        music_path = SOUNDS_DIR / filename
         if music_path.exists():
             try:
                 pygame.mixer.music.load(str(music_path))
-                pygame.mixer.music.set_volume(MUSIC_VOLUME)
+                pygame.mixer.music.set_volume(volume)
                 pygame.mixer.music.play(-1)
+                self.current_music_mode = mode
             except pygame.error:
                 pass
+
+    def play_menu_music(self):
+        self._play_music_file(MENU_MUSIC_FILE, MENU_MUSIC_VOLUME, "menu")
+
+    def play_game_music(self):
+        self._play_music_file(MUSIC_FILE, MUSIC_VOLUME, "game")
 
     def pause_music(self):
         if self.mixer_ready:
@@ -74,3 +86,4 @@ class SoundManager:
     def stop_music(self):
         if self.mixer_ready:
             pygame.mixer.music.stop()
+        self.current_music_mode = None

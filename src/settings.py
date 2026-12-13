@@ -44,6 +44,9 @@ PLAYER_SIZE = 48
 PLAYER_SPEED = 5
 PLAYER_MAX_HP = 100
 PLAYER_LOW_HP = 20
+PLAYER_ENEMY_HITBOX_RATIO = 0.5
+BULLET_ENEMY_HITBOX_RATIO = 0.72
+PLAYER_FLAME_HITBOX_RATIO = 0.6
 PLAYER_INVULN_MS = 800
 BLINK_INTERVAL_MS = 100
 MUZZLE_OFFSET = 24
@@ -100,30 +103,30 @@ ENEMY_TYPES = {
     "basic": {
         "size": 50,
         "speed": 2.5,
-        "hp": 2,
+        "hp": 3,
         "damage": 15,
         "score": 10,
         "image": "enemy_basic.png",
     },
     "fast": {
         "size": 40,
-        "speed": 3.5,
+        "speed": 4.5,
         "hp": 1,
         "damage": 10,
         "score": 15,
         "image": "enemy_fast.png",
     },
     "tank": {
-        "size": 100,
+        "size": 160,
         "speed": 1.15,
-        "hp": 10,
+        "hp": 12,
         "damage": 25,
         "score": 35,
         "image": "enemy_tank.png",
     },
 }
 
-GARGANTUA_SIZE = 350
+GARGANTUA_SIZE = 500
 GARGANTUA_HP = 200
 GARGANTUA_SPEED = 1.2
 GARGANTUA_CHARGE_SPEED = 2.4
@@ -158,8 +161,8 @@ DIFFICULTIES = {
         "label": "Сложный",
         "hp_mult": 1.35,
         "speed_mult": 1.15,
-        "damage_mult": 1.3,
-        "spawn_mult": 0.8,
+        "damage_mult": 1.5,
+        "spawn_mult": 0.5,
     },
 }
 DIFFICULTY_ORDER = ("easy", "normal", "hard")
@@ -170,6 +173,8 @@ MUSIC_FILE = (
 MUSIC_VOLUME = 0.35
 SFX_VOLUME = 0.6
 GARGANTUA_FIRE_VOLUME = 0.25
+MENU_MUSIC_FILE = "Game menu sound.mp3"
+MENU_MUSIC_VOLUME = 0.35
 
 SOUND_FILES = {
     "menu_click": "Sound of buttons in the menu .mp3",
